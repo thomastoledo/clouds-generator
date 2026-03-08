@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text → Sky Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <h1>Text → Sky Generator</h1>
+
+        <label for="input-text" class="label">Input Text</label>
+        <textarea
+          id="input-text"
+          maxlength="500"
+          rows="6"
+          placeholder="Type up to 500 characters..."
+        ></textarea>
+
+        <div class="meta-row">
+          <span id="char-counter">0 / 500</span>
+        </div>
+
+        <div class="mode-row">
+          <label for="sky-mode" class="label">Sky Override</label>
+          <select id="sky-mode">
+            <option value="auto">Auto</option>
+            <option value="day">Day</option>
+            <option value="night">Night</option>
+            <option value="twilight">Twilight</option>
+            <option value="dawn">Dawn</option>
+            <option value="storm">Storm</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="generate-btn" type="button">Generate Image</button>
+          <button id="download-btn" type="button" disabled>Download PNG</button>
+          <button id="decode-btn" type="button">Decode hidden message from image</button>
+          <input id="decode-upload" type="file" accept="image/png,image/*" hidden />
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+        <pre id="decoded-output" class="decoded-output"></pre>
+      </section>
+
+      <section class="canvas-wrap">
+        <canvas
+          id="cloud-canvas"
+          width="3840"
+          height="2160"
+          aria-label="Generated atmospheric sky scene"
+        ></canvas>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
